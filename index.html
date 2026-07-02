@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malak Tarek Ahmed — Digital Transformation & Data Freelancer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF3E7;
+    --paper-dim:#F4E7D4;
+    --ink:#2B2117;
+    --ink-soft:#6E5D4C;
+    --line:#E9DCC7;
+ 
+    --terracotta:#C1573D;
+    --terracotta-soft:#F5DACE;
+    --gold:#C99A3C;
+    --gold-soft:#F3E4BF;
+    --sage:#6E8B58;
+    --sage-soft:#DFE7D2;
+    --plum:#95577B;
+    --plum-soft:#EEDBE5;
+ 
+    --radius:2px;
+    --maxw:1120px;
+  }
+ 
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+    color:var(--ink);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--terracotta);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;
+    height:1px;
+    background:var(--terracotta);
+    display:inline-block;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;position:relative;z-index:1;}
+  section{padding:100px 0 84px;position:relative;}
+ 
+  :focus-visible{outline:2px solid var(--terracotta);outline-offset:3px;}
+ 
+  /* SCALLOP TRIM — floral polka-dot garland between sections */
+  .scallop{
+    height:20px;
+    background-image:
+      radial-gradient(circle at 9px 9px, var(--terracotta) 3.2px, transparent 3.6px),
+      radial-gradient(circle at 27px 9px, var(--gold) 3.2px, transparent 3.6px),
+      radial-gradient(circle at 45px 9px, var(--sage) 3.2px, transparent 3.6px),
+      radial-gradient(circle at 63px 9px, var(--plum) 3.2px, transparent 3.6px);
+    background-size:72px 20px;
+    background-repeat:repeat-x;
+    background-position:center;
+    opacity:0.8;
+  }
+ 
+  /* BLOBS — soft gradient atmosphere */
+  .blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(70px);
+    pointer-events:none;
+    z-index:0;
+  }
+ 
+  /* NAV */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(251,243,231,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .nav-name{font-family:'Fraunces',serif;font-weight:600;font-size:1.1rem;}
+  .nav-name span{color:var(--terracotta);}
+  nav.links{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+  nav.links a{
+    font-size:0.86rem;text-decoration:none;color:var(--ink-soft);
+    transition:color .2s ease;
+  }
+  nav.links a:hover{color:var(--terracotta);}
+  .nav-cta{
+    font-family:'IBM Plex Mono',monospace;font-size:0.78rem;
+    border:1px solid var(--ink);padding:9px 16px;text-decoration:none;
+    transition:all .2s ease;
+  }
+  .nav-cta:hover{background:var(--terracotta);color:var(--paper);border-color:var(--terracotta);}
+  .burger{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .burger span{display:block;width:22px;height:1.5px;background:var(--ink);margin:5px 0;}
+ 
+  /* HERO */
+  .hero{
+    padding:170px 0 84px;
+    overflow:hidden;
+  }
+  .hero .blob-1{width:440px;height:440px;background:radial-gradient(circle at 32% 32%, var(--gold), var(--terracotta) 70%);top:-140px;right:-120px;opacity:0.4;}
+  .hero .blob-2{width:340px;height:340px;background:radial-gradient(circle at 35% 35%, var(--sage), var(--plum) 75%);bottom:-160px;left:-90px;opacity:0.32;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.08;margin:18px 0 22px;
+  }
+  .hero h1 em{font-style:italic;color:var(--terracotta);}
+  .hero p.lead{
+    font-size:1.08rem;color:var(--ink-soft);max-width:46ch;margin-bottom:34px;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;font-size:0.82rem;
+    padding:13px 22px;text-decoration:none;display:inline-block;
+    transition:all .2s ease;border:1px solid var(--ink);
+  }
+  .btn-primary{background:var(--ink);color:var(--paper);}
+  .btn-primary:hover{background:var(--terracotta);border-color:var(--terracotta);}
+  .btn-ghost{color:var(--ink);}
+  .btn-ghost:hover{background:var(--paper-dim);}
+ 
+  .signature{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    max-width:400px;
+    margin-left:auto;
+  }
+  .dot{
+    position:absolute;
+    width:9px;height:9px;
+    border-radius:50%;
+    opacity:0.9;
+    transition:top 1.6s cubic-bezier(.22,1,.36,1), left 1.6s cubic-bezier(.22,1,.36,1), background 1.4s ease, transform 1s ease;
+  }
+  .signature-caption{
+    font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--ink-soft);
+    letter-spacing:0.06em;text-align:center;margin-top:14px;
+  }
+ 
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:0.7fr 1.3fr;gap:60px;}
+  .about-grid h2{font-size:2.1rem;margin:14px 0 0;}
+  .about-body p{color:var(--ink-soft);font-size:1.02rem;max-width:62ch;}
+  .about-body p:first-of-type{margin-top:20px;}
+  .stat-row{display:flex;gap:40px;margin-top:36px;flex-wrap:wrap;}
+  .stat{border-left:2px solid var(--terracotta);padding-left:16px;}
+  .stat:nth-child(2){border-color:var(--gold);}
+  .stat:nth-child(3){border-color:var(--sage);}
+  .stat b{font-family:'Fraunces',serif;font-size:1.7rem;display:block;}
+  .stat span{font-size:0.8rem;color:var(--ink-soft);}
+ 
+  /* SERVICES */
+  .services-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:56px;flex-wrap:wrap;}
+  .services-head h2{font-size:2.1rem;max-width:16ch;}
+  .services-head p{color:var(--ink-soft);max-width:38ch;font-size:0.98rem;}
+  .service-list{display:flex;flex-direction:column;}
+  .service-row{
+    display:grid;grid-template-columns:70px 1.1fr 1.5fr;gap:24px;
+    padding:30px 0;border-top:1px solid var(--line);align-items:start;
+  }
+  .service-list .service-row:last-child{border-bottom:1px solid var(--line);}
+  .service-num{font-family:'IBM Plex Mono',monospace;font-size:0.9rem;padding-top:4px;}
+  .service-row:nth-child(1) .service-num{color:var(--terracotta);}
+  .service-row:nth-child(2) .service-num{color:var(--gold);}
+  .service-row:nth-child(3) .service-num{color:var(--sage);}
+  .service-row:nth-child(4) .service-num{color:var(--plum);}
+  .service-row:nth-child(5) .service-num{color:var(--terracotta);}
+  .service-row h3{font-size:1.25rem;}
+  .service-row p{color:var(--ink-soft);font-size:0.95rem;margin:10px 0 0;max-width:52ch;}
+ 
+  /* WHY CHOOSE ME */
+  .why-section{background:var(--paper-dim);overflow:hidden;}
+  .why-section .blob-3{width:400px;height:400px;background:radial-gradient(circle at 40% 40%, var(--plum), var(--gold) 75%);top:-120px;left:50%;transform:translateX(-50%);opacity:0.22;}
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:50px;}
+  .why-card{background:var(--paper-dim);padding:34px;}
+  .why-card .mark{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.08em;}
+  .why-card:nth-child(1) .mark{color:var(--terracotta);}
+  .why-card:nth-child(2) .mark{color:var(--gold);}
+  .why-card:nth-child(3) .mark{color:var(--sage);}
+  .why-card:nth-child(4) .mark{color:var(--plum);}
+  .why-card h3{font-size:1.15rem;margin:14px 0 10px;}
+  .why-card p{color:var(--ink-soft);font-size:0.93rem;margin:0;}
+ 
+  /* SKILLS & EXPERIENCE */
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:50px;}
+  .skill-cat{margin-bottom:30px;}
+  .skill-cat h4{font-family:'IBM Plex Mono',monospace;font-size:0.76rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-size:0.82rem;padding:7px 13px;border:1px solid transparent;
+    border-radius:20px;
+  }
+  .tag-row .tag:nth-child(4n+1){background:var(--terracotta-soft);color:var(--terracotta);}
+  .tag-row .tag:nth-child(4n+2){background:var(--gold-soft);color:#8A6A26;}
+  .tag-row .tag:nth-child(4n+3){background:var(--sage-soft);color:var(--sage);}
+  .tag-row .tag:nth-child(4n+4){background:var(--plum-soft);color:var(--plum);}
+  .timeline{border-left:1px solid var(--line);padding-left:26px;}
+  .tl-item{position:relative;margin-bottom:38px;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{
+    content:'';position:absolute;left:-31px;top:5px;width:9px;height:9px;
+    border-radius:50%;
+  }
+  .tl-item:nth-child(1)::before{background:var(--terracotta);}
+  .tl-item:nth-child(2)::before{background:var(--gold);}
+  .tl-item:nth-child(3)::before{background:var(--sage);}
+  .tl-date{font-family:'IBM Plex Mono',monospace;font-size:0.74rem;color:var(--terracotta);}
+  .tl-item:nth-child(2) .tl-date{color:#8A6A26;}
+  .tl-item:nth-child(3) .tl-date{color:var(--sage);}
+  .tl-item h4{font-size:1.05rem;margin:6px 0 4px;font-family:'Inter',sans-serif;font-weight:600;}
+  .tl-item .tl-org{font-size:0.85rem;color:var(--ink-soft);margin-bottom:8px;}
+  .tl-item p{font-size:0.9rem;color:var(--ink-soft);margin:0;}
+  .cert-list{margin-top:38px;}
+  .cert-item{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:0.88rem;}
+  .cert-item span:last-child{color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;font-size:0.78rem;}
+ 
+  /* PROCESS */
+  .process-list{margin-top:56px;position:relative;}
+  .process-item{
+    display:grid;grid-template-columns:90px 1fr;gap:24px;padding-bottom:48px;position:relative;
+  }
+  .process-item:last-child{padding-bottom:0;}
+  .process-item::before{
+    content:'';position:absolute;left:44px;top:36px;bottom:-12px;width:1px;background:var(--line);
+  }
+  .process-item:last-child::before{display:none;}
+  .process-num{
+    font-family:'Fraunces',serif;font-size:2rem;
+    -webkit-text-stroke:1px var(--terracotta);
+    color:transparent;
+  }
+  .process-item:nth-child(2) .process-num{-webkit-text-stroke-color:var(--gold);}
+  .process-item:nth-child(3) .process-num{-webkit-text-stroke-color:var(--sage);}
+  .process-item:nth-child(4) .process-num{-webkit-text-stroke-color:var(--plum);}
+  .process-item:nth-child(5) .process-num{-webkit-text-stroke-color:var(--terracotta);}
+  .process-item h3{font-size:1.2rem;margin-bottom:8px;}
+  .process-item p{color:var(--ink-soft);font-size:0.95rem;margin:0;max-width:56ch;}
+ 
+  /* PROOF OF WORK */
+  .proof-note{
+    border:1px dashed var(--gold);padding:22px 26px;margin-bottom:44px;
+    font-size:0.9rem;color:var(--ink-soft);background:var(--gold-soft);
+  }
+  .proof-note b{color:var(--ink);}
+  .proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .proof-card{border:1px solid var(--line);border-top:3px solid var(--terracotta);padding:28px;background:var(--paper);}
+  .proof-card:nth-child(2){border-top-color:var(--sage);}
+  .proof-card:nth-child(2) .eyebrow{color:var(--sage);}
+  .proof-card:nth-child(2) .eyebrow::before{background:var(--sage);}
+  .proof-card .eyebrow{margin-bottom:14px;}
+  .proof-card h3{font-size:1.1rem;margin-bottom:10px;}
+  .proof-card p{color:var(--ink-soft);font-size:0.9rem;}
+  .proof-card ul{margin:14px 0 0;padding-left:18px;color:var(--ink-soft);font-size:0.88rem;}
+  .proof-card li{margin-bottom:6px;}
+ 
+  /* CONTACT */
+  .contact-section{background:var(--ink);color:var(--paper);overflow:hidden;}
+  .contact-section .blob-4{width:420px;height:420px;background:radial-gradient(circle at 40% 40%, var(--gold), transparent 72%);top:-140px;right:-120px;opacity:0.3;filter:blur(90px);}
+  .contact-section .blob-5{width:320px;height:320px;background:radial-gradient(circle at 40% 40%, var(--plum), transparent 72%);bottom:-140px;left:-80px;opacity:0.3;filter:blur(90px);}
+  .contact-section .eyebrow{color:var(--gold);}
+  .contact-section .eyebrow::before{background:var(--gold);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px;}
+  .contact-grid h2{color:var(--paper);font-size:2rem;}
+  .contact-details{margin-top:26px;}
+  .contact-details a{
+    display:flex;justify-content:space-between;padding:16px 0;
+    border-top:1px solid rgba(247,247,242,0.15);text-decoration:none;color:var(--paper);
+    font-size:0.95rem;transition:color .2s ease;
+  }
+  .contact-details a:hover{color:var(--gold);}
+  .contact-details a:last-child{border-bottom:1px solid rgba(247,247,242,0.15);}
+  .contact-details span:first-child{color:rgba(247,247,242,0.55);font-family:'IBM Plex Mono',monospace;font-size:0.78rem;}
+ 
+  form.contact-form{display:flex;flex-direction:column;gap:16px;}
+  .contact-form label{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(247,247,242,0.6);margin-bottom:6px;display:block;}
+  .contact-form input, .contact-form textarea{
+    width:100%;background:transparent;border:none;border-bottom:1px solid rgba(247,247,242,0.3);
+    color:var(--paper);font-family:'Inter',sans-serif;font-size:0.95rem;padding:10px 0;
+  }
+  .contact-form input:focus, .contact-form textarea:focus{outline:none;border-color:var(--gold);}
+  .contact-form textarea{resize:vertical;min-height:80px;}
+  .contact-form button{
+    margin-top:10px;align-self:flex-start;
+    font-family:'IBM Plex Mono',monospace;font-size:0.82rem;
+    padding:13px 24px;background:var(--paper);color:var(--ink);border:none;cursor:pointer;
+    transition:background .2s ease;
+  }
+  .contact-form button:hover{background:var(--gold);color:var(--ink);}
+  .form-note{font-size:0.78rem;color:rgba(247,247,242,0.5);margin-top:2px;}
+ 
+  footer{padding:30px 0;text-align:center;font-size:0.78rem;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
+ 
+  @media (max-width:860px){
+    nav.links, .nav-cta{display:none;}
+    .burger{display:block;}
+    .hero-grid, .about-grid, .skills-grid, .contact-grid, .proof-grid, .why-grid{grid-template-columns:1fr;}
+    .signature{margin:50px auto 0;}
+    section{padding:64px 0;}
+    .service-row{grid-template-columns:40px 1fr;}
+    .service-row > div:nth-child(2){grid-column:2/3;}
+    .service-row h3{grid-column:1/-1;}
+    .blob{display:none;}
+  }
+ 
+  @media (prefers-reduced-motion:reduce){
+    .dot{transition:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+ 
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-name">Malak Tarek<span>.</span></div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#why">Why Me</a>
+      <a href="#skills">Skills</a>
+      <a href="#process">Process</a>
+      <a href="#proof">Experience</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+    <button class="burger" aria-label="menu" onclick="document.querySelector('nav.links').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+</header>
+ 
+<section class="hero">
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Digital Transformation · Data · IT</div>
+      <h1>Turning scattered systems into <em>clear, working</em> digital operations.</h1>
+      <p class="lead">I'm Malak — a Business Informatics student and IT trainee who helps small teams organize their data, tools, and processes so technology finally works for them, not against them.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Start a project</a>
+        <a href="#services" class="btn btn-ghost">See my services</a>
+      </div>
+    </div>
+    <div>
+      <div class="signature" id="signature"></div>
+      <div class="signature-caption">scattered data, gathered into bloom</div>
+    </div>
+  </div>
+</section>
+ 
+<div class="scallop" aria-hidden="true"></div>
+ 
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="eyebrow">About me</div>
+    <div class="about-body">
+      <h2>A hands-on operator, not just a strategist.</h2>
+      <p>I'm a second-year Business Informatics and Digital Transformation student at Helwan National University, and I sit right at the intersection of technology and business — which is exactly where I like to work. I don't just study digital transformation in theory; I've spent time inside a real IT department, troubleshooting live systems, learning what actually breaks and why.</p>
+      <p>That mix of business thinking and technical grounding is what I bring to every freelance project: I ask what the business actually needs before reaching for a tool, and I stay close to the details until the solution actually works day-to-day — not just on paper.</p>
+      <div class="stat-row">
+        <div class="stat"><b>3+</b><span>Certifications completed in 2025</span></div>
+        <div class="stat"><b>2</b><span>Professional placements (IT & client-facing)</span></div>
+        <div class="stat"><b>3</b><span>Languages spoken</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="scallop" aria-hidden="true"></div>
+ 
+<section id="services">
+  <div class="wrap">
+    <div class="services-head">
+      <h2>Where I can help</h2>
+      <p>Five focused services, chosen because I can genuinely deliver on each one — not a generic list.</p>
+    </div>
+    <div class="service-list">
+      <div class="service-row">
+        <div class="service-num">01</div>
+        <h3>Digital Transformation Consulting</h3>
+        <p>I map how your business currently runs — the manual steps, the workarounds, the tools that don't talk to each other — and recommend a realistic path to digitize it, without over-engineering the fix.</p>
+      </div>
+      <div class="service-row">
+        <div class="service-num">02</div>
+        <h3>Data Analysis & Reporting</h3>
+        <p>I take raw spreadsheets and scattered numbers and turn them into clean, readable reports and dashboards that tell you what's actually happening in your business.</p>
+      </div>
+      <div class="service-row">
+        <div class="service-num">03</div>
+        <h3>IT Support & Troubleshooting</h3>
+        <p>Practical, hands-on support for day-to-day technical issues — system setup, network basics, and troubleshooting — built on direct experience inside a live IT department.</p>
+      </div>
+      <div class="service-row">
+        <div class="service-num">04</div>
+        <h3>Cybersecurity Awareness Training</h3>
+        <p>Short, practical training sessions for small teams to help staff recognize common threats and build safer digital habits, grounded in CompTIA A+ and cybersecurity coursework.</p>
+      </div>
+      <div class="service-row">
+        <div class="service-num">05</div>
+        <h3>Product Management Support</h3>
+        <p>Help structuring a product idea into something buildable — requirements, priorities, and a simple roadmap — for founders who need a second set of organized hands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="scallop" aria-hidden="true"></div>
+ 
+<section id="why" class="why-section">
+  <div class="blob blob-3" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow">Why choose me</div>
+    <h2 style="font-size:2.1rem;margin-top:14px;max-width:20ch;">A fresh perspective, backed by real fieldwork.</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="mark">01</div>
+        <h3>Cross-trained, not one-note</h3>
+        <p>I move comfortably between business strategy, data, and hands-on IT — so I catch things a single-discipline freelancer might miss.</p>
+      </div>
+      <div class="why-card">
+        <div class="mark">02</div>
+        <h3>Tested under real pressure</h3>
+        <p>Months of outbound client calls taught me to stay clear, professional, and composed — even when targets and deadlines are tight.</p>
+      </div>
+      <div class="why-card">
+        <div class="mark">03</div>
+        <h3>Bilingual by default</h3>
+        <p>Fluent in Arabic and English, with working French — I work smoothly with local and international clients alike.</p>
+      </div>
+      <div class="why-card">
+        <div class="mark">04</div>
+        <h3>Documented, not just talked about</h3>
+        <p>Every certification and role on my profile is something I actually completed — you're getting proven groundwork, not just claims.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="scallop" aria-hidden="true"></div>
+ 
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">Skills & experience</div>
+    <div class="skills-grid">
+      <div>
+        <h2 style="font-size:1.8rem;margin:14px 0 30px;">What I work with</h2>
+        <div class="skill-cat">
+          <h4>Technical & digital</h4>
+          <div class="tag-row">
+            <span class="tag">MS Office</span>
+            <span class="tag">Data & Analytics</span>
+            <span class="tag">Cybersecurity Awareness</span>
+            <span class="tag">Networking Fundamentals</span>
+            <span class="tag">IT Troubleshooting</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <h4>Business & product</h4>
+          <div class="tag-row">
+            <span class="tag">Product Management Fundamentals</span>
+            <span class="tag">Digital Transformation</span>
+            <span class="tag">Process Mapping</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <h4>Communication & ways of working</h4>
+          <div class="tag-row">
+            <span class="tag">Client Communication</span>
+            <span class="tag">Fast Learner</span>
+            <span class="tag">Time Management</span>
+            <span class="tag">Adaptability</span>
+          </div>
+        </div>
+        <div class="cert-list">
+          <h4 style="font-family:'IBM Plex Mono',monospace;font-size:0.76rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;">Certifications</h4>
+          <div class="cert-item"><span>Sprints × Microsoft — Product Management (40 hrs)</span><span>2025</span></div>
+          <div class="cert-item"><span>Sprints × Microsoft — Cybersecurity (40 hrs)</span><span>2025</span></div>
+          <div class="cert-item"><span>HP LIFE — Intro to Cybersecurity Awareness</span><span>2025</span></div>
+          <div class="cert-item"><span>CompTIA A+</span><span>2025</span></div>
+        </div>
+      </div>
+      <div>
+        <h2 style="font-size:1.8rem;margin:14px 0 30px;">Where it comes from</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">Jul – Aug 2025</div>
+            <h4>Information Technology Trainee</h4>
+            <div class="tl-org">Offshore Shukheir Oil Company (OSOCO), Cairo</div>
+            <p>Supported daily IT operations and troubleshooting; gained direct exposure to networking, systems, and cybersecurity awareness in a live enterprise environment.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Jan 2025 · 3 months</div>
+            <h4>Cold Caller — USA Account</h4>
+            <div class="tl-org">AK Callers, Cairo</div>
+            <p>Handled outbound calls and client communication with U.S. customers, maintained CRM records, and consistently met call and conversion targets under pressure.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2024 – Present</div>
+            <h4>Business Informatics & Digital Transformation</h4>
+            <div class="tl-org">Helwan National University</div>
+            <p>Studying the intersection of business and technology, with a growing focus on data analysis, digital innovation, and project management.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="scallop" aria-hidden="true"></div>
+ 
+<section id="process">
+  <div class="wrap">
+    <div class="eyebrow">Work process</div>
+    <h2 style="font-size:2.1rem;margin-top:14px;max-width:18ch;">How a project actually moves, start to finish.</h2>
+    <div class="process-list">
+      <div class="process-item">
+        <div class="process-num">01</div>
+        <div><h3>Discover</h3><p>A short call to understand your business, your current setup, and what "better" actually looks like for you — before any tools get discussed.</p></div>
+      </div>
+      <div class="process-item">
+        <div class="process-num">02</div>
+        <div><h3>Analyze</h3><p>I dig into your existing data, workflows, and pain points to find where the real friction is, not just the obvious symptom.</p></div>
+      </div>
+      <div class="process-item">
+        <div class="process-num">03</div>
+        <div><h3>Plan & build</h3><p>I put together a simple, realistic plan — reports, a process map, a training session, or a support setup — and build it out.</p></div>
+      </div>
+      <div class="process-item">
+        <div class="process-num">04</div>
+        <div><h3>Review & refine</h3><p>We go through the result together, and I adjust based on what actually makes sense in your day-to-day, not just in theory.</p></div>
+      </div>
+      <div class="process-item">
+        <div class="process-num">05</div>
+        <div><h3>Hand off & support</h3><p>You get a clear, documented deliverable plus a window of follow-up support so nothing falls apart the moment I step away.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="scallop" aria-hidden="true"></div>
+ 
+<section id="proof">
+  <div class="wrap">
+    <div class="eyebrow">Experience & proof of work</div>
+    <h2 style="font-size:2.1rem;margin:14px 0 30px;max-width:20ch;">Case studies are coming — here's what's behind them.</h2>
+    <div class="proof-note"><b>A note on this section:</b> I'm early in my freelance journey, so I don't have client case studies published yet. What I do have is real, verifiable groundwork — shown below — and I'm actively looking for first projects to turn into detailed case studies.</div>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="eyebrow">Fieldwork</div>
+        <h3>Enterprise IT, hands-on</h3>
+        <p>Two months inside OSOCO's IT department, working on real systems rather than simulations.</p>
+        <ul>
+          <li>Daily technical operations & troubleshooting</li>
+          <li>Networking and systems exposure</li>
+          <li>Cybersecurity awareness in practice</li>
+        </ul>
+      </div>
+      <div class="proof-card">
+        <div class="eyebrow">Client-facing</div>
+        <h3>Professional communication under pressure</h3>
+        <p>Three months managing outbound U.S. client calls with measurable targets.</p>
+        <ul>
+          <li>CRM record-keeping and follow-up</li>
+          <li>Consistent conversion performance</li>
+          <li>Composure with international clients</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="scallop" aria-hidden="true"></div>
+ 
+<section id="contact" class="contact-section">
+  <div class="blob blob-4" aria-hidden="true"></div>
+  <div class="blob blob-5" aria-hidden="true"></div>
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <h2>Have a project in mind? Let's talk it through.</h2>
+      <p style="color:rgba(247,247,242,0.65);margin-top:16px;max-width:40ch;">Tell me a bit about what you're trying to fix or build — I'll reply within a day or two with next steps.</p>
+      <div class="contact-details">
+        <a href="mailto:Malaktarekeducation@gmail.com"><span>Email</span><span>Malaktarekeducation@gmail.com</span></a>
+        <a href="tel:+201124424483"><span>Phone</span><span>+20 112 442 4483</span></a>
+        <a href="#"><span>Location</span><span>El Maadi, Cairo, Egypt</span></a>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <div>
+        <label for="name">Name</label>
+        <input type="text" id="name" required>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+      </div>
+      <div>
+        <label for="message">Project details</label>
+        <textarea id="message" required></textarea>
+      </div>
+      <button type="submit">Send message</button>
+      <div class="form-note">Opens your email app with this message pre-filled.</div>
+    </form>
+  </div>
+</section>
+ 
+<div class="scallop" aria-hidden="true"></div>
+ 
+<footer>© 2026 Malak Tarek Ahmed — Built with care.</footer>
+ 
+<script>
+  // Signature: scattered dots bloom into a six-petal flower
+  (function(){
+    const container = document.getElementById('signature');
+    const palette = ['#C1573D', '#C99A3C', '#6E8B58', '#95577B'];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ 
+    const targets = [];
+    // 6 core dots clustered at the flower's center
+    for(let i=0;i<6;i++){
+      const a = (i/6) * Math.PI*2;
+      targets.push({
+        left: 50 + Math.cos(a)*4.5,
+        top: 50 + Math.sin(a)*4.5,
+        color: '#2B2117'
+      });
+    }
+    // 6 petals x 5 dots, arranged as small ellipses radiating from center
+    const petals = 6, perPetal = 5;
+    const petalDistance = 21, petalA = 11, petalB = 5.4;
+    for(let p=0;p<petals;p++){
+      const angle = (p/petals) * Math.PI*2;
+      const cx = 50 + Math.cos(angle)*petalDistance;
+      const cy = 50 + Math.sin(angle)*petalDistance;
+      const color = palette[p % palette.length];
+      for(let k=0;k<perPetal;k++){
+        const t = (k/perPetal) * Math.PI*2;
+        // local ellipse point, long axis pointing outward along `angle`
+        const lx = Math.cos(t)*petalA;
+        const ly = Math.sin(t)*petalB;
+        // rotate local point by `angle`
+        const rx = lx*Math.cos(angle) - ly*Math.sin(angle);
+        const ry = lx*Math.sin(angle) + ly*Math.cos(angle);
+        targets.push({
+          left: cx + rx*0.35,
+          top: cy + ry*0.35,
+          color: color
+        });
+      }
+    }
+ 
+    const dots = [];
+    targets.forEach((target) => {
+      const dot = document.createElement('div');
+      dot.className = 'dot';
+      dot.style.background = target.color;
+ 
+      const startLeft = reduceMotion ? target.left : Math.random()*90;
+      const startTop = reduceMotion ? target.top : Math.random()*90;
+ 
+      dot.style.left = startLeft + '%';
+      dot.style.top = startTop + '%';
+      dot.dataset.target = JSON.stringify(target);
+      container.appendChild(dot);
+      dots.push(dot);
+    });
+ 
+    if(!reduceMotion){
+      setTimeout(() => {
+        dots.forEach((dot, i) => {
+          setTimeout(() => {
+            const t = JSON.parse(dot.dataset.target);
+            dot.style.left = t.left + '%';
+            dot.style.top = t.top + '%';
+          }, i * 26);
+        });
+      }, 400);
+    }
+  })();
+ 
+  // Contact form -> mailto
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    const subject = encodeURIComponent('Freelance project inquiry from ' + name);
+    const body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
+    window.location.href = 'mailto:Malaktarekeducation@gmail.com?subject=' + subject + '&body=' + body;
+  });
+</script>
+ 
+</body>
+</html>
